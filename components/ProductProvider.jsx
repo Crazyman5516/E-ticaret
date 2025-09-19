@@ -25,7 +25,9 @@ export const ProductProvider = ({ children }) => {
   // Get ile api den ürünleri çek
   const getProducts = async () => {
     try {
-      const response = await axios.get("http://localhost:4000/products");
+      const response = await axios.get(
+        import.meta.env.VITE_API_URL + "/products"
+      );
       setProducts(response.data);
     } catch (err) {
       console.error("Ürünler yüklenirken bir hata oluştu", err);
@@ -75,7 +77,7 @@ export const ProductProvider = ({ children }) => {
   // Sepeti post et
   const postApi = async (cartData, subTotal, total) => {
     try {
-      const post = await axios.post("http://localhost:4000/cart", {
+      const post = await axios.post(import.meta.env.VITE_API_URL + "/cart", {
         items: cartData,
         subTotal: subTotal,
         total: total,
